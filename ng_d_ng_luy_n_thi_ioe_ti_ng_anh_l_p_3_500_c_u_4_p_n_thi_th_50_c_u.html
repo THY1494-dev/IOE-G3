@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện thi IOE Tiếng Anh lớp 3 — 500 câu (4 đáp án) &amp; Đề thi thử 50 câu (10 phút)</title>
+  <!-- Tải Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tải phông chữ Inter & Fredoka hỗ trợ tiếng Việt và giao diện tiểu học thân thiện -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Fredoka', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f8ff;
+      background-image:
+        radial-gradient(#dbeafe 1.5px, transparent 1.5px),
+        radial-gradient(#fef3c7 1.5px, #f4f8ff 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .font-playful {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+  <!-- Vùng thông báo nổi thay thế alert/confirm -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Khung ứng dụng chính -->
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- Đầu trang (Header) -->
+    <header class="bg-white rounded-3xl shadow-md border-2 border-sky-100 p-4 sm:p-6 mb-4 sm:mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-sky-200 text-2xl sm:text-3xl font-playful">
+            🌟
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                IOE Lớp 3 • 4 Đáp Án A-B-C-D
+              </span>
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">
+                500 câu luyện tập + Đề thi thử 50 câu (10p)
+              </span>
+            </div>
+            <h1 class="font-playful text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 mt-1">
+              Luyện thi Tiếng Anh Lớp 3 — IOE
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Ôn luyện 5 dạng bài trọng tâm, làm đề thi thử 50 câu đếm ngược 10 phút, xem giải thích tiếng Việt &amp; lưu tiến độ tự động.
+            </p>
+          </div>
+        </div>
+
+        <!-- Các chỉ số thống kê nhanh -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-sky-600">Điểm số</div>
+            <div id="stat-score" class="font-playful text-lg sm:text-xl font-bold text-sky-900">0</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-amber-700">Chuỗi đúng</div>
+            <div id="stat-streak" class="font-playful text-lg sm:text-xl font-bold text-amber-900">🔥 0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">Đã làm</div>
+            <div id="stat-answered" class="font-playful text-lg sm:text-xl font-bold text-emerald-900">0/100</div>
+          </div>
+          <div id="timer-stat-box" class="bg-purple-50 border border-purple-200 rounded-2xl px-3 py-2 text-center transition">
+            <div id="stat-timer-label" class="text-[11px] font-semibold uppercase tracking-wide text-purple-700">Đồng hồ</div>
+            <div id="stat-timer" class="font-playful text-lg sm:text-xl font-bold text-purple-900">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ của chế độ/dạng hiện tại -->
+      <div class="mt-4 pt-3.5 border-t border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
+          <span id="progress-label" class="font-semibold text-slate-700">
+            Tiến độ Dạng 1: 0 / 100 câu (Đúng 0)
+          </span>
+          <span id="accuracy-label" class="font-medium text-slate-500">
+            Độ chính xác: 0% • Kỷ lục chuỗi: 0
+          </span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 7 Tab chọn chế độ: 5 dạng + Tất cả (500) + Đề thi thử 50 câu (10 phút) -->
+    <nav aria-label="Chọn chế độ luyện tập và thi thử" class="mb-4">
+      <div id="tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2"></div>
+    </nav>
+
+    <!-- Thanh công cụ điều khiển (Thay đổi theo chế độ luyện tập hoặc chế độ thi thử 50 câu) -->
+    <section id="toolbar-container" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-2.5"></section>
+
+    <!-- Nội dung chính: Khu vực câu hỏi/kết quả + Bảng điều hướng số câu -->
+    <div id="main-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Thẻ câu hỏi / báo cáo kết quả (8 cột trên màn hình lớn) -->
+      <main id="quiz-card-container" class="lg:col-span-8 bg-white rounded-3xl shadow-md border-2 border-sky-100 p-4 sm:p-6 animate-pop"></main>
+
+      <!-- Bảng nhảy tới câu bất kỳ & hướng dẫn phím tắt (4 cột trên màn hình lớn) -->
+      <aside class="lg:col-span-4 bg-white rounded-3xl shadow-md border-2 border-sky-100 p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="nav-panel-title" class="font-playful text-base sm:text-lg font-bold text-slate-800">
+            Danh sách câu hỏi
+          </h2>
+          <span id="jump-range-info" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+            100 câu
+          </span>
+        </div>
+
+        <!-- Ô nhảy nhanh số thứ tự câu -->
+        <div class="flex items-center gap-2 mb-3">
+          <input
+            id="jump-input"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="Nhập số câu..."
+            onkeydown="if(event.key==='Enter') jumpToInputNumber()"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
+          />
+          <button
+            type="button"
+            onclick="jumpToInputNumber()"
+            class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shrink-0 transition cursor-pointer"
+          >
+            Đi tới
+          </button>
+        </div>
+
+        <!-- Lưới nút số câu -->
+        <div id="question-grid" class="grid grid-cols-10 gap-1.5 max-h-64 overflow-y-auto custom-scroll p-1 bg-slate-50 rounded-2xl border border-slate-200/80"></div>
+
+        <!-- Chú thích màu sắc -->
+        <div id="grid-legend" class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs text-slate-600"></div>
+
+        <!-- Phím tắt tiện lợi -->
+        <div class="mt-4 p-3 rounded-2xl bg-sky-50/80 border border-sky-100 text-xs text-slate-600 space-y-1">
+          <div class="font-bold text-sky-900 mb-1">⌨️ Phím tắt hỗ trợ:</div>
+          <div>• Chọn đáp án: <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">A</kbd> <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">B</kbd> <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">C</kbd> <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">D</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">1</kbd>–<kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">4</kbd></div>
+          <div>• Câu tiếp theo: <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">N</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">→</kbd></div>
+          <div>• Câu trước đó: <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">P</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-[11px]">←</kbd></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * CẤU HÌNH CÁC CHẾ ĐỘ: 5 DẠNG BÀI (MỖI DẠNG 100 CÂU) + TẤT CẢ (500) + THI THỬ 50 CÂU (10P)
+     * =========================================================================
+     */
+    const MOCK_EXAM_DURATION_SECONDS = 10 * 60; // 10 phút = 600 giây
+    const MOCK_EXAM_QUESTION_COUNT = 50; // 10 câu mỗi dạng x 5 dạng = 50 câu
+
+    const QUIZ_TYPES = [
+      {
+        id: 'type1',
+        shortTitle: 'Dạng 1',
+        title: 'Dạng 1: Trắc nghiệm chọn đáp án đúng',
+        badgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
+        tabActive: 'bg-sky-600 text-white border-sky-600 shadow-md shadow-sky-200',
+      },
+      {
+        id: 'type2',
+        shortTitle: 'Dạng 2',
+        title: 'Dạng 2: Sắp xếp từ / cụm từ thành câu',
+        badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        tabActive: 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200',
+      },
+      {
+        id: 'type3',
+        shortTitle: 'Dạng 3',
+        title: 'Dạng 3: Điền chữ cái / Hoàn thiện từ / Đảo chữ cái',
+        badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+        tabActive: 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-200',
+      },
+      {
+        id: 'type4',
+        shortTitle: 'Dạng 4',
+        title: 'Dạng 4: Ngữ âm - Phát âm',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        tabActive: 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-200',
+      },
+      {
+        id: 'type5',
+        shortTitle: 'Dạng 5',
+        title: 'Dạng 5: Tìm từ khác loại',
+        badgeClass: 'bg-rose-100 text-rose-800 border-rose-200',
+        tabActive: 'bg-rose-600 text-white border-rose-600 shadow-md shadow-rose-200',
+      },
+      {
+        id: 'all',
+        shortTitle: 'Tất cả (500)',
+        title: 'Tất cả (500 câu): Tổng hợp 5 dạng IOE Lớp 3',
+        badgeClass: 'bg-purple-100 text-purple-800 border-purple-200',
+        tabActive: 'bg-purple-600 text-white border-purple-600 shadow-md shadow-purple-200',
+      },
+      {
+        id: 'mock50',
+        shortTitle: 'Thi thử 50c (10p)',
+        title: 'Đề thi thử 50 câu (10 phút)',
+        badgeClass: 'bg-orange-100 text-orange-800 border-orange-200',
+        tabActive: 'bg-gradient-to-r from-orange-500 to-rose-600 text-white border-orange-600 shadow-md shadow-orange-200',
+      },
+    ];
+
+    function createSeededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function buildThreeOptions(correctText, distractorPool, rng) {
+      const uniqueDistractors = [];
+      for (const item of distractorPool) {
+        if (item !== correctText && !uniqueDistractors.includes(item)) {
+          uniqueDistractors.push(item);
+        }
+      }
+      for (let i = uniqueDistractors.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [uniqueDistractors[i], uniqueDistractors[j]] = [uniqueDistractors[j], uniqueDistractors[i]];
+      }
+      const fallbackPool = ['Option B', 'Option C', 'Option D'];
+      let fbIdx = 0;
+      while (uniqueDistractors.length < 3) {
+        const candidate = fallbackPool[fbIdx % fallbackPool.length] + (fbIdx >= 3 ? ` ${fbIdx}` : '');
+        if (candidate !== correctText && !uniqueDistractors.includes(candidate)) {
+          uniqueDistractors.push(candidate);
+        }
+        fbIdx += 1;
+      }
+      const picked = [correctText, uniqueDistractors[0], uniqueDistractors[1], uniqueDistractors[2]];
+      for (let i = picked.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [picked[i], picked[j]] = [picked[j], picked[i]];
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      const options = picked.map((text, idx) => ({
+        key: letters[idx],
+        text,
+      }));
+      const answerKey = options.find((o) => o.text === correctText).key;
+      return { options, answerKey };
+    }
+
+    /**
+     * Dạng 1: 100 câu Trắc nghiệm chọn đáp án đúng (4 lựa chọn A, B, C, D)
+     */
+    function generateType1Questions() {
+      const rng = createSeededRandom(10301);
+      const baseItems = [
+        { q: "What's it? – ___ a pencil.", ans: "It's", pool: ["It's", "It are", "They're", "It"], exp: "Hỏi đồ vật số ít ('What's it?') trả lời bằng 'It's + a/an + danh từ số ít'." },
+        { q: "What are these? – ___ my pens.", ans: "They're", pool: ["They're", "It's", "This is", "It is"], exp: "Hỏi đồ vật số nhiều ('What are these?') trả lời bằng 'They're + danh từ số nhiều'." },
+        { q: "How ___ is your sister? – She's three years old.", ans: "old", pool: ["old", "many", "much", "long"], exp: "Mẫu câu hỏi tuổi là 'How old + to be + chủ ngữ?'." },
+        { q: "How ___ are you? – I'm eight years old.", ans: "old", pool: ["old", "long", "tall", "many"], exp: "Dùng 'How old' để hỏi số tuổi của người nghe." },
+        { q: "May I open the book? – Yes, you ___.", ans: "can", pool: ["can", "are", "do", "am"], exp: "Câu hỏi xin phép 'May I...?' khi đồng ý sẽ trả lời 'Yes, you can.'." },
+        { q: "May I come in? – Yes, you ___.", ans: "can", pool: ["can", "am", "is", "do"], exp: "Trả lời đồng ý cho câu hỏi xin phép vào lớp dùng 'Yes, you can.'." },
+        { q: "Do your friends play games at school? – Yes, they ___.", ans: "do", pool: ["do", "are", "can", "is"], exp: "Câu hỏi bắt đầu bằng trợ động từ 'Do' ở số nhiều trả lời ngắn 'Yes, they do.'." },
+        { q: "Do you like sports? – Yes, I ___.", ans: "do", pool: ["do", "am", "like", "can"], exp: "Câu hỏi 'Do you...?' trả lời khẳng định ngắn gọn là 'Yes, I do.'." },
+        { q: "Are you Peter? – Yes, I ___.", ans: "am", pool: ["am", "do", "can", "are"], exp: "Chủ ngữ 'I' đi với động từ to be 'am' trong câu trả lời 'Yes, I am.'." },
+        { q: "Is that your new bag? – Yes, it ___.", ans: "is", pool: ["is", "are", "do", "am"], exp: "Chủ ngữ số ít 'it' đi với động từ to be 'is': 'Yes, it is.'." },
+        { q: "There ___ three peaches on my desk.", ans: "are", pool: ["are", "is", "am", "be"], exp: "'three peaches' là danh từ số nhiều nên dùng cấu trúc 'There are'." },
+        { q: "There ___ a lamp next to my bed.", ans: "is", pool: ["is", "are", "do", "have"], exp: "'a lamp' là danh từ số ít nên dùng cấu trúc 'There is'." },
+        { q: "___ there two cats in the garden?", ans: "Are", pool: ["Are", "Is", "Do", "Am"], exp: "Câu nghi vấn với danh từ số nhiều 'two cats' bắt đầu bằng 'Are there'." },
+        { q: "What colour is your pen? – It's ___.", ans: "yellow", pool: ["yellow", "a book", "eight", "running"], exp: "Câu hỏi 'What colour...?' hỏi màu sắc, đáp án đúng là màu 'yellow' (màu vàng)." },
+        { q: "What colour are the rulers? – They're ___.", ans: "blue and white", pool: ["blue and white", "a ruler", "nine", "my friend"], exp: "Hỏi màu sắc của nhiều chiếc thước ('rulers'), trả lời 'They're blue and white'." },
+        { q: "What's your hobby? – I like ___.", ans: "running", pool: ["running", "pen", "red", "eight"], exp: "Hỏi sở thích ('hobby'), đáp án phù hợp là hoạt động 'running' (chạy bộ)." },
+        { q: "What's her favourite pet? – It's a ___.", ans: "cat", pool: ["cat", "ruler", "pink", "seven"], exp: "'pet' là thú cưng, trong các lựa chọn chỉ có 'cat' (mèo) là thú cưng." },
+        { q: "Where is the ball? – It's ___ the box.", ans: "next to", pool: ["next to", "run", "apple", "eight"], exp: "'next to' là giới từ chỉ vị trí có nghĩa là 'bên cạnh'." },
+        { q: "The doll is ___ the slide.", ans: "under", pool: ["under", "eat", "blue", "six"], exp: "'under' là giới từ chỉ vị trí có nghĩa là 'ở dưới'." },
+        { q: "What do you do ___ the morning?", ans: "in", pool: ["in", "on", "at", "to"], exp: "Dùng giới từ 'in' trước các buổi trong ngày: 'in the morning'." },
+        { q: "I play basketball ___ the morning.", ans: "in", pool: ["in", "on", "to", "at"], exp: "Cụm từ cố định chỉ thời gian: 'in the morning' (vào buổi sáng)." },
+        { q: "Let's ___ chess at break time.", ans: "play", pool: ["play", "do", "go", "read"], exp: "Chơi cờ vua dùng động từ 'play': 'play chess'." },
+        { q: "Let's ___ word puzzles after class.", ans: "do", pool: ["do", "play", "go", "sing"], exp: "Giải ô chữ dùng cụm động từ 'do word puzzles'." },
+        { q: "I go to ___ every day.", ans: "school", pool: ["school", "book", "pen", "ruler"], exp: "Cụm từ 'go to school' nghĩa là đi học/tới trường." },
+        { q: "What is ___ name? – My name is Nam.", ans: "your", pool: ["your", "his", "her", "their"], exp: "Câu trả lời 'My name is Nam' tương ứng với câu hỏi 'What is your name?'." },
+      ];
+
+      const numbers = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+      const fruitsPlural = ['peaches', 'mangoes', 'bananas', 'apples', 'grapes', 'oranges'];
+      const schoolItems = ['book', 'notebook', 'pen', 'pencil', 'ruler', 'eraser', 'pencil case', 'desk'];
+      const colours = ['yellow', 'red', 'pink', 'blue', 'black', 'white', 'brown'];
+      const sports = ['chess', 'badminton', 'basketball', 'football', 'volleyball', 'table tennis'];
+      const family = ['sister', 'brother', 'father', 'mother', 'grandfather', 'grandmother'];
+      const rooms = ['living room', 'bedroom', 'kitchen', 'bathroom', 'garden'];
+      const prepositions = ['next to', 'under', 'behind', 'on', 'in'];
+
+      const questions = [];
+      for (let i = 0; i < 100; i++) {
+        let raw;
+        if (i < baseItems.length) {
+          raw = baseItems[i];
+        } else {
+          const mode = i % 8;
+          const num = numbers[i % numbers.length];
+          if (mode === 0) {
+            const fruit = fruitsPlural[i % fruitsPlural.length];
+            raw = {
+              q: `There are ${num} ${fruit} on the table.`,
+              ans: num,
+              pool: [num, numbers[(i + 1) % numbers.length], numbers[(i + 2) % numbers.length], numbers[(i + 3) % numbers.length]],
+              exp: `Câu có số lượng '${num}' (${fruit}) trên bàn; chọn đáp án '${num}' khớp với ngữ cảnh.`,
+            };
+          } else if (mode === 1) {
+            const item = schoolItems[i % schoolItems.length];
+            const col = colours[i % colours.length];
+            raw = {
+              q: `What colour is your ${item}? – It's ${col}.`,
+              ans: col,
+              pool: [col, colours[(i + 1) % colours.length], colours[(i + 2) % colours.length], colours[(i + 3) % colours.length]],
+              exp: `Hỏi màu của '${item}' ('What colour is...?'), trả lời bằng màu '${col}'.`,
+            };
+          } else if (mode === 2) {
+            const sp = sports[i % sports.length];
+            raw = {
+              q: `Let's play ${sp} at ___ time.`,
+              ans: 'break',
+              pool: ['break', 'colour', 'name', 'room'],
+              exp: `Cụm từ 'at break time' nghĩa là 'vào giờ ra chơi'.`,
+            };
+          } else if (mode === 3) {
+            const fam = family[i % family.length];
+            raw = {
+              q: `How old is your ${fam}? – He/She is ${num} years old.`,
+              ans: num,
+              pool: [num, numbers[(i + 2) % numbers.length], numbers[(i + 3) % numbers.length], numbers[(i + 4) % numbers.length]],
+              exp: `Hỏi tuổi của '${fam}', đáp án chỉ số tuổi phù hợp là '${num}'.`,
+            };
+          } else if (mode === 4) {
+            const prep = prepositions[i % prepositions.length];
+            const item = schoolItems[(i + 2) % schoolItems.length];
+            raw = {
+              q: `Where is the ${item}? – It's ${prep} the desk.`,
+              ans: prep,
+              pool: [prep, prepositions[(i + 1) % prepositions.length], prepositions[(i + 2) % prepositions.length], prepositions[(i + 3) % prepositions.length]],
+              exp: `Hỏi vị trí 'Where is...?', dùng giới từ chỉ vị trí '${prep}'.`,
+            };
+          } else if (mode === 5) {
+            const room = rooms[i % rooms.length];
+            raw = {
+              q: `There is a nice ___ in my house.`,
+              ans: room,
+              pool: [room, schoolItems[i % schoolItems.length], colours[i % colours.length], sports[i % sports.length]],
+              exp: `'${room}' là không gian/phòng trong ngôi nhà ('in my house').`,
+            };
+          } else if (mode === 6) {
+            const fruit = fruitsPlural[(i + 1) % fruitsPlural.length];
+            raw = {
+              q: `Do you like ${fruit}? – Yes, I ___.`,
+              ans: 'do',
+              pool: ['do', 'am', 'is', 'are'],
+              exp: `Câu hỏi bắt đầu bằng 'Do you like...?' trả lời ngắn khẳng định là 'Yes, I do.'.`,
+            };
+          } else {
+            const item = schoolItems[(i + 3) % schoolItems.length];
+            raw = {
+              q: `May I use your ${item}? – Yes, you ___.`,
+              ans: 'can',
+              pool: ['can', 'do', 'are', 'is'],
+              exp: `Câu xin phép dùng đồ dùng 'May I use...?' trả lời đồng ý là 'Yes, you can.'.`,
+            };
+          }
+        }
+
+        const built = buildThreeOptions(raw.ans, raw.pool, rng);
+        questions.push({
+          id: `type1-${i + 1}`,
+          typeId: 'type1',
+          numberInType: i + 1,
+          prompt: raw.q,
+          options: built.options,
+          correctAnswer: built.answerKey,
+          explanation: raw.exp,
+        });
+      }
+      return questions;
+    }
+
+    /**
+     * Dạng 2: 100 câu Sắp xếp từ / cụm từ thành câu (4 lựa chọn A, B, C, D)
+     */
+    function generateType2Questions() {
+      const rng = createSeededRandom(20302);
+      const sentences = [
+        "Let's play chess at break time.",
+        "What colour are the pens?",
+        "They are Anna and Lily.",
+        "I have three cars and two trains.",
+        "I like his yellow hat.",
+        "Hoang and Huy like doing word puzzles.",
+        "Nice to meet you again.",
+        "This is my toy.",
+        "I'm fine, thanks.",
+        "Who are your brother and sister?",
+        "These are my pens and pencils.",
+        "I have a ruler, too.",
+        "What is her favourite pet?",
+        "What is your name?",
+        "Are there two cats in the garden?",
+        "The bookcase is over there.",
+        "I do word puzzles.",
+        "There are four rooms in my house.",
+        "What is her notebook?",
+        "Is there a big garden?",
+        "Mai and Linda play badminton at the park.",
+        "Do you have a black pencil?",
+        "Look at that school.",
+        "The bookshelf is over there.",
+        "I like running in the park.",
+      ];
+
+      function makeWrongOrder(words, offset) {
+        const copy = [...words];
+        if (copy.length >= 2) {
+          const idx1 = offset % copy.length;
+          const idx2 = (offset + 1) % copy.length;
+          [copy[idx1], copy[idx2]] = [copy[idx2], copy[idx1]];
+        }
+        const joined = copy.join(' ');
+        return joined === words.join(' ') ? words.slice().reverse().join(' ') : joined;
+      }
+
+      const questions = [];
+      for (let i = 0; i < 100; i++) {
+        const targetSentence = sentences[i % sentences.length];
+        const tokens = targetSentence.split(' ');
+        const shuffledTokens = [...tokens];
+        for (let k = shuffledTokens.length - 1; k > 0; k--) {
+          const j = Math.floor(rng() * (k + 1));
+          [shuffledTokens[k], shuffledTokens[j]] = [shuffledTokens[j], shuffledTokens[k]];
+        }
+        if (shuffledTokens.join(' ') === targetSentence && shuffledTokens.length > 1) {
+          [shuffledTokens[0], shuffledTokens[shuffledTokens.length - 1]] = [
+            shuffledTokens[shuffledTokens.length - 1],
+            shuffledTokens[0],
+          ];
+        }
+
+        const wrong1 = makeWrongOrder(tokens, i + 1);
+        const wrong2 = makeWrongOrder(tokens, i + 3);
+        const wrong3 = makeWrongOrder(tokens, i + 5);
+        const built = buildThreeOptions(targetSentence, [targetSentence, wrong1, wrong2, wrong3], rng);
+
+        questions.push({
+          id: `type2-${i + 1}`,
+          typeId: 'type2',
+          numberInType: i + 1,
+          prompt: `Sắp xếp các từ/cụm từ sau thành câu đúng: "${shuffledTokens.join(' / ')}"`,
+          options: built.options,
+          correctAnswer: built.answerKey,
+          explanation: `Thứ tự câu tiếng Anh chuẩn xác là: "${targetSentence}".`,
+        });
+      }
+      return questions;
+    }
+
+    /**
+     * Dạng 3: 100 câu Điền chữ cái / Hoàn thiện từ / Đảo chữ cái (4 lựa chọn A, B, C, D)
+     */
+    function generateType3Questions() {
+      const rng = createSeededRandom(30303);
+      const items = [
+        { prompt: "Điền chữ cái còn thiếu: 'A mon___key climbs the trees.'", ans: "e", pool: ["e", "a", "o", "u"], exp: "Từ đúng là 'monkey' (con khỉ), điền chữ 'e'." },
+        { prompt: "Điền chữ cái còn thiếu: 'I have n___ne books on my shelf.'", ans: "i", pool: ["i", "a", "u", "e"], exp: "Từ đúng là 'nine' (số 9), điền chữ 'i'." },
+        { prompt: "Sắp xếp chữ cái bị đảo lộn: 'OOBK' → ___", ans: "BOOK", pool: ["BOOK", "BOAK", "BCOK", "KBOO"], exp: "Đảo các chữ cái O-O-B-K tạo thành từ 'BOOK' (quyển sách)." },
+        { prompt: "Điền phần còn thiếu: 'The b___at is on the water.'", ans: "o", pool: ["o", "a", "e", "u"], exp: "Từ đúng là 'boat' (con thuyền), điền chữ 'o'." },
+        { prompt: "Điền chữ cái còn thiếu: 'The notebooks are whi___e.'", ans: "t", pool: ["t", "c", "b", "d"], exp: "Từ đúng là 'white' (màu trắng), điền chữ 't'." },
+        { prompt: "Điền phần còn thiếu: 'Pa___rots have colourful feathers.'", ans: "r", pool: ["r", "l", "n", "t"], exp: "Từ đúng là 'parrots' (những con vẹt), điền chữ 'r'." },
+        { prompt: "Điền chữ cái còn thiếu: 'Is that Peter's pen? – Yes, it's h___s pen.'", ans: "i", pool: ["i", "e", "a", "o"], exp: "Tính từ sở hữu của Peter (nam) là 'his', điền chữ 'i'." },
+        { prompt: "Chọn chữ cái hoàn thành từ: 'CO___PUTER'", ans: "M", pool: ["M", "N", "B", "P"], exp: "Từ đúng là 'COMPUTER' (máy tính), điền chữ 'M'." },
+        { prompt: "Điền chữ cái còn thiếu: 'The ba___y girl is very cute.'", ans: "b", pool: ["b", "d", "p", "g"], exp: "Từ đúng là 'baby' (em bé), điền chữ 'b'." },
+        { prompt: "Điền chữ cái còn thiếu: 'I have a dog and a c___t.'", ans: "a", pool: ["a", "e", "o", "u"], exp: "Từ đúng là 'cat' (con mèo), điền chữ 'a'." },
+        { prompt: "Điền chữ cái còn thiếu: 'Brown is a good colour for a c___ke.'", ans: "a", pool: ["a", "i", "u", "o"], exp: "Từ đúng là 'cake' (cái bánh), điền chữ 'a'." },
+        { prompt: "Điền chữ cái còn thiếu: 'I like d___ncing at break time.'", ans: "a", pool: ["a", "e", "o", "i"], exp: "Từ đúng là 'dancing' (nhảy múa), điền chữ 'a'." },
+        { prompt: "Điền chữ cái còn thiếu: 'I have a y___llow lamp next to my bed.'", ans: "e", pool: ["e", "a", "i", "o"], exp: "Từ đúng là 'yellow' (màu vàng), điền chữ 'e'." },
+        { prompt: "Điền chữ cái còn thiếu để chỉ bộ phận ngửi mùi: 'n___se'.", ans: "o", pool: ["o", "a", "u", "e"], exp: "Từ đúng là 'nose' (cái mũi), điền chữ 'o'." },
+        { prompt: "Sắp xếp chữ cái bị đảo lộn: 'ENP' → ___", ans: "PEN", pool: ["PEN", "NEP", "PNE", "EPN"], exp: "Đảo các chữ cái E-N-P tạo thành từ 'PEN' (cây bút mực)." },
+        { prompt: "Sắp xếp chữ cái bị đảo lộn: 'LERUR' → ___", ans: "RULER", pool: ["RULER", "LURER", "RLEUR", "ULRER"], exp: "Đảo các chữ cái tạo thành từ 'RULER' (cây thước kẻ)." },
+        { prompt: "Sắp xếp chữ cái bị đảo lộn: 'DER' → ___", ans: "RED", pool: ["RED", "RDE", "EDR", "DRE"], exp: "Đảo các chữ cái tạo thành từ 'RED' (màu đỏ)." },
+        { prompt: "Sắp xếp chữ cái bị đảo lộn: 'TAC' → ___", ans: "CAT", pool: ["CAT", "ACT", "TCA", "ATC"], exp: "Đảo các chữ cái tạo thành từ 'CAT' (con mèo)." },
+        { prompt: "Sắp xếp chữ cái bị đảo lộn: 'GOD' → ___", ans: "DOG", pool: ["DOG", "ODG", "GDO", "DGO"], exp: "Đảo các chữ cái tạo thành từ 'DOG' (con chó)." },
+        { prompt: "Sắp xếp chữ cái bị đảo lộn: 'SHIF' → ___", ans: "FISH", pool: ["FISH", "HIFS", "SIFH", "IFSH"], exp: "Đảo các chữ cái tạo thành từ 'FISH' (con cá)." },
+      ];
+
+      const vocabBank = [
+        { word: 'SCHOOL', missingIdx: [2, 3, 4], part: 'HOO', wrong1: 'HAO', wrong2: 'HEE', wrong3: 'HUO', vi: 'trường học' },
+        { word: 'PENCIL', missingIdx: [4, 5], part: 'IL', wrong1: 'AL', wrong2: 'EL', wrong3: 'OL', vi: 'bút chì' },
+        { word: 'ERASER', missingIdx: [4, 5], part: 'ER', wrong1: 'OR', wrong2: 'AR', wrong3: 'IR', vi: 'cục tẩy' },
+        { word: 'NOTEBOOK', missingIdx: [7], part: 'K', wrong1: 'C', wrong2: 'T', wrong3: 'P', vi: 'vở ghi' },
+        { word: 'BANANA', missingIdx: [5], part: 'A', wrong1: 'E', wrong2: 'O', wrong3: 'U', vi: 'quả chuối' },
+        { word: 'ORANGE', missingIdx: [4, 5], part: 'GE', wrong1: 'CE', wrong2: 'DE', wrong3: 'KE', vi: 'quả cam' },
+        { word: 'APPLE', missingIdx: [4], part: 'E', wrong1: 'A', wrong2: 'I', wrong3: 'O', vi: 'quả táo' },
+        { word: 'RABBIT', missingIdx: [5], part: 'T', wrong1: 'D', wrong2: 'P', wrong3: 'B', vi: 'con thỏ' },
+        { word: 'MONKEY', missingIdx: [5], part: 'Y', wrong1: 'I', wrong2: 'E', wrong3: 'A', vi: 'con khỉ' },
+        { word: 'GARDEN', missingIdx: [3, 4, 5], part: 'DEN', wrong1: 'DON', wrong2: 'DIN', wrong3: 'DAN', vi: 'khu vườn' },
+      ];
+
+      const questions = [];
+      for (let i = 0; i < 100; i++) {
+        let prompt, ans, pool, exp;
+        if (i < items.length) {
+          prompt = items[i].prompt;
+          ans = items[i].ans;
+          pool = items[i].pool;
+          exp = items[i].exp;
+        } else {
+          const v = vocabBank[i % vocabBank.length];
+          const chars = v.word.split('');
+          for (const idx of v.missingIdx) {
+            chars[idx] = '_';
+          }
+          prompt = `Hoàn thiện từ tiếng Anh (${v.vi}): "${chars.join('')}"`;
+          ans = v.part;
+          pool = [v.part, v.wrong1, v.wrong2, v.wrong3];
+          exp = `Từ hoàn chỉnh là "${v.word}" (${v.vi}), điền "${v.part}".`;
+        }
+
+        const built = buildThreeOptions(ans, pool, rng);
+        questions.push({
+          id: `type3-${i + 1}`,
+          typeId: 'type3',
+          numberInType: i + 1,
+          prompt,
+          options: built.options,
+          correctAnswer: built.answerKey,
+          explanation: exp,
+        });
+      }
+      return questions;
+    }
+
+    /**
+     * Dạng 4: 100 câu Ngữ âm - Phát âm (4 lựa chọn A, B, C, D)
+     */
+    function generateType4Questions() {
+      const rng = createSeededRandom(40404);
+      const phonicsBank = [
+        { q: "Từ nào có chữ 'i' phát âm GIỐNG âm /ɪ/ ngắn trong từ 'skip'?", ans: "picture", pool: ["picture", "five", "kite", "bike"], exp: "'picture' phát âm /ɪ/ giống 'skip'; 'five', 'kite', 'bike' phát âm /aɪ/." },
+        { q: "Từ nào có chữ 'u' phát âm GIỐNG âm /uː/ dài trong từ 'blue'?", ans: "ruler", pool: ["ruler", "run", "bus", "fun"], exp: "'ruler' phát âm /uː/ giống 'blue'; 'run', 'bus', 'fun' phát âm /ʌ/." },
+        { q: "Từ nào có phần gạch chân phát âm GIỐNG âm /eɪ/ trong từ 'play'?", ans: "way", pool: ["way", "garden", "father", "bathroom"], exp: "'way' phát âm /eɪ/ giống 'play'; các từ kia có nguyên âm dài /ɑː/." },
+        { q: "Từ nào có chữ 'i' phát âm KHÁC với các từ còn lại?", ans: "hi", pool: ["hi", "it", "big", "sit"], exp: "'hi' phát âm /aɪ/, trong khi 'it', 'big', 'sit' phát âm /ɪ/." },
+        { q: "Từ nào có 'th' phát âm GIỐNG âm /θ/ trong từ 'thing'?", ans: "think", pool: ["think", "these", "those", "that"], exp: "'think' phát âm /θ/ giống 'thing'; 'these', 'those', 'that' phát âm /ð/." },
+        { q: "Từ nào có 'th' phát âm GIỐNG âm /ð/ trong từ 'that'?", ans: "this", pool: ["this", "think", "three", "thing"], exp: "'this' phát âm /ð/ giống 'that'; 'think', 'three', 'thing' phát âm /θ/." },
+        { q: "Từ nào có chữ 'e' phát âm GIỐNG âm /e/ trong từ 'pen'?", ans: "red", pool: ["red", "she", "he", "we"], exp: "'red' phát âm /e/ giống 'pen'; 'she', 'he', 'we' phát âm /iː/." },
+        { q: "Từ nào có nguyên âm phát âm KHÁC với các từ còn lại?", ans: "sea", pool: ["sea", "bed", "pen", "red"], exp: "'sea' phát âm /iː/, còn 'bed', 'pen', 'red' phát âm /e/." },
+        { q: "Từ nào có chữ 'a' phát âm GIỐNG âm /æ/ trong từ 'cat'?", ans: "bag", pool: ["bag", "name", "cake", "play"], exp: "'bag' phát âm /æ/ giống 'cat'; 'name', 'cake', 'play' phát âm /eɪ/." },
+        { q: "Từ nào có chữ 'a' phát âm KHÁC với các từ còn lại?", ans: "name", pool: ["name", "hat", "map", "cat"], exp: "'name' phát âm /eɪ/, trong khi 'hat', 'map', 'cat' phát âm /æ/." },
+      ];
+
+      const questions = [];
+      for (let i = 0; i < 100; i++) {
+        const item = phonicsBank[i % phonicsBank.length];
+        const built = buildThreeOptions(item.ans, item.pool, rng);
+        questions.push({
+          id: `type4-${i + 1}`,
+          typeId: 'type4',
+          numberInType: i + 1,
+          prompt: item.q,
+          options: built.options,
+          correctAnswer: built.answerKey,
+          explanation: item.exp,
+        });
+      }
+      return questions;
+    }
+
+    /**
+     * Dạng 5: 100 câu Tìm từ khác loại (4 lựa chọn A, B, C, D)
+     */
+    function generateType5Questions() {
+      const rng = createSeededRandom(50505);
+      const oddBank = [
+        { ans: "sister", pool: ["sister", "ruler", "notebook", "eraser"], exp: "'sister' là thành viên gia đình; 'ruler', 'notebook', 'eraser' là đồ dùng học tập." },
+        { ans: "sport", pool: ["sport", "table tennis", "volleyball", "football"], exp: "'sport' là từ chỉ khái niệm chung (thể thao); các từ kia là môn thể thao cụ thể." },
+        { ans: "Thursday", pool: ["Thursday", "March", "September", "June"], exp: "'Thursday' là thứ trong tuần; 'March', 'September', 'June' là tháng trong năm." },
+        { ans: "small", pool: ["small", "red", "yellow", "blue"], exp: "'small' là tính từ chỉ kích thước; 'red', 'yellow', 'blue' là từ chỉ màu sắc." },
+        { ans: "carrot", pool: ["carrot", "banana", "apple", "orange"], exp: "'carrot' là củ/rau; 'banana', 'apple', 'orange' là trái cây." },
+        { ans: "dog", pool: ["dog", "pen", "pencil", "ruler"], exp: "'dog' là con vật; 'pen', 'pencil', 'ruler' là đồ dùng học tập." },
+        { ans: "morning", pool: ["morning", "father", "brother", "sister"], exp: "'morning' là buổi trong ngày; 'father', 'brother', 'sister' là người thân trong gia đình." },
+        { ans: "five", pool: ["five", "blue", "green", "pink"], exp: "'five' là số đếm; 'blue', 'green', 'pink' là màu sắc." },
+        { ans: "chair", pool: ["chair", "monkey", "rabbit", "cat"], exp: "'chair' là đồ vật; 'monkey', 'rabbit', 'cat' là con vật." },
+        { ans: "football", pool: ["football", "eraser", "book", "notebook"], exp: "'football' là môn thể thao; 'eraser', 'book', 'notebook' là đồ dùng học tập." },
+      ];
+
+      const questions = [];
+      for (let i = 0; i < 100; i++) {
+        const item = oddBank[i % oddBank.length];
+        const built = buildThreeOptions(item.ans, item.pool, rng);
+        questions.push({
+          id: `type5-${i + 1}`,
+          typeId: 'type5',
+          numberInType: i + 1,
+          prompt: "Chọn từ KHÁC LOẠI (Odd one out) với các từ còn lại:",
+          options: built.options,
+          correctAnswer: built.answerKey,
+          explanation: item.exp,
+        });
+      }
+      return questions;
+    }
+
+    /**
+     * =========================================================================
+     * DỮ LIỆU CÂU HỎI & TRẠNG THÁI (BAO GỒM CHẾ ĐỘ ĐỀ THI THỬ 50 CÂU 10 PHÚT)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'ioe_grade3_quiz_state_v4_4opts';
+
+    const ALL_QUESTIONS_BY_TYPE = {
+      type1: generateType1Questions(),
+      type2: generateType2Questions(),
+      type3: generateType3Questions(),
+      type4: generateType4Questions(),
+      type5: generateType5Questions(),
+    };
+    ALL_QUESTIONS_BY_TYPE.all = [
+      ...ALL_QUESTIONS_BY_TYPE.type1,
+      ...ALL_QUESTIONS_BY_TYPE.type2,
+      ...ALL_QUESTIONS_BY_TYPE.type3,
+      ...ALL_QUESTIONS_BY_TYPE.type4,
+      ...ALL_QUESTIONS_BY_TYPE.type5,
+    ];
+
+    const questionMap = {};
+    ALL_QUESTIONS_BY_TYPE.all.forEach((q) => {
+      questionMap[q.id] = q;
+    });
+
+    /**
+     * Sinh bộ 50 câu hỏi cân bằng (mỗi dạng 10 câu ngẫu nhiên) cho Đề thi thử 50 câu (10 phút)
+     */
+    function generateBalancedMock50Ids() {
+      const typeKeys = ['type1', 'type2', 'type3', 'type4', 'type5'];
+      const picked = [];
+      for (const tKey of typeKeys) {
+        const pool = [...ALL_QUESTIONS_BY_TYPE[tKey]];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        picked.push(...pool.slice(0, 10).map((q) => q.id));
+      }
+      // Tráo toàn bộ 50 câu để tạo đề thi thử đa dạng
+      for (let i = picked.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [picked[i], picked[j]] = [picked[j], picked[i]];
+      }
+      return picked;
+    }
+
+    function createFreshMockExamState() {
+      return {
+        questionIds: generateBalancedMock50Ids(),
+        currentIndex: 0,
+        answers: {}, // questionId -> selectedKey ('A' | 'B' | 'C')
+        flagged: {}, // questionId -> true/false
+        remainingSeconds: MOCK_EXAM_DURATION_SECONDS,
+        status: 'in_progress', // 'in_progress' | 'paused' | 'submitted'
+        submittedReason: '', // 'manual' | 'timeout'
+        timeTakenSeconds: 0,
+        reviewFilter: 'all', // 'all' | 'wrong' | 'unanswered'
+      };
+    }
+
+    function getDefaultState() {
+      const orderByType = {
+        type1: ALL_QUESTIONS_BY_TYPE.type1.map((q) => q.id),
+        type2: ALL_QUESTIONS_BY_TYPE.type2.map((q) => q.id),
+        type3: ALL_QUESTIONS_BY_TYPE.type3.map((q) => q.id),
+        type4: ALL_QUESTIONS_BY_TYPE.type4.map((q) => q.id),
+        type5: ALL_QUESTIONS_BY_TYPE.type5.map((q) => q.id),
+        all: ALL_QUESTIONS_BY_TYPE.all.map((q) => q.id),
+      };
+      return {
+        activeTypeId: 'type1',
+        viewFilter: 'all', // 'all' | 'wrong'
+        currentIndexByType: {
+          type1: 0,
+          type2: 0,
+          type3: 0,
+          type4: 0,
+          type5: 0,
+          all: 0,
+        },
+        orderByType,
+        answers: {},
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        elapsedSeconds: 0,
+        timerRunning: true,
+        mockExam: createFreshMockExamState(),
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        const mergedMock = {
+          ...def.mockExam,
+          ...(parsed.mockExam || {}),
+        };
+        if (!Array.isArray(mergedMock.questionIds) || mergedMock.questionIds.length !== MOCK_EXAM_QUESTION_COUNT) {
+          mergedMock.questionIds = generateBalancedMock50Ids();
+        }
+        return {
+          ...def,
+          ...parsed,
+          currentIndexByType: { ...def.currentIndexByType, ...(parsed.currentIndexByType || {}) },
+          orderByType: { ...def.orderByType, ...(parsed.orderByType || {}) },
+          answers: parsed.answers || {},
+          mockExam: mergedMock,
+        };
+      } catch (err) {
+        console.warn('Không thể đọc dữ liệu localStorage:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Không thể lưu dữ liệu vào localStorage:', err);
+      }
+    }
+
+    let state = loadState();
+
+    function showToast(message, tone = 'info') {
+      const container = document.getElementById('toast-container');
+      const toneStyles = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warn: 'bg-amber-500 text-white border-amber-400',
+        danger: 'bg-rose-600 text-white border-rose-500',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto animate-pop px-4 py-2.5 rounded-2xl border shadow-lg text-xs sm:text-sm font-semibold ${toneStyles[tone] || toneStyles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2400);
+    }
+
+    function formatTime(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function isMockExamMode() {
+      return state.activeTypeId === 'mock50';
+    }
+
+    /**
+     * =========================================================================
+     * HÀNH ĐỘNG CHẾ ĐỘ LUYỆN TẬP (5 DẠNG + TẤT CẢ 500 CÂU)
+     * =========================================================================
+     */
+    function getActivePracticeList() {
+      const orderedIds = state.orderByType[state.activeTypeId] || ALL_QUESTIONS_BY_TYPE[state.activeTypeId].map((q) => q.id);
+      const allInTab = orderedIds.map((id) => questionMap[id]).filter(Boolean);
+      if (state.viewFilter === 'wrong') {
+        return allInTab.filter((q) => state.answers[q.id] && !state.answers[q.id].isCorrect);
+      }
+      return allInTab;
+    }
+
+    function getPracticeCurrentIndex() {
+      const list = getActivePracticeList();
+      if (list.length === 0) return 0;
+      const idx = state.currentIndexByType[state.activeTypeId] || 0;
+      return Math.min(Math.max(0, idx), list.length - 1);
+    }
+
+    function setPracticeCurrentIndex(newIdx) {
+      const list = getActivePracticeList();
+      if (list.length === 0) {
+        state.currentIndexByType[state.activeTypeId] = 0;
+      } else {
+        state.currentIndexByType[state.activeTypeId] = Math.min(Math.max(0, newIdx), list.length - 1);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function selectTab(typeId) {
+      state.activeTypeId = typeId;
+      state.viewFilter = 'all';
+      saveState();
+      renderAll();
+    }
+
+    function setViewFilter(filter) {
+      if (filter === 'wrong') {
+        const orderedIds = state.orderByType[state.activeTypeId] || [];
+        const wrongList = orderedIds
+          .map((id) => questionMap[id])
+          .filter((q) => q && state.answers[q.id] && !state.answers[q.id].isCorrect);
+        if (wrongList.length === 0) {
+          showToast('Tuyệt vời! Bạn chưa có câu sai nào ở mục này.', 'success');
+          return;
+        }
+      }
+      state.viewFilter = filter;
+      state.currentIndexByType[state.activeTypeId] = 0;
+      saveState();
+      renderAll();
+    }
+
+    function selectPracticeAnswer(questionId, choiceKey) {
+      const q = questionMap[questionId];
+      if (!q) return;
+
+      const prevRecord = state.answers[questionId];
+      const isCorrect = choiceKey === q.correctAnswer;
+
+      if (!prevRecord) {
+        if (isCorrect) {
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          state.score += state.streak >= 5 ? 15 : 10;
+        } else {
+          state.streak = 0;
+        }
+      } else if (prevRecord.selectedKey !== choiceKey) {
+        if (!prevRecord.isCorrect && isCorrect) {
+          state.score += 10;
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        } else if (prevRecord.isCorrect && !isCorrect) {
+          state.score = Math.max(0, state.score - 10);
+          state.streak = 0;
+        }
+      }
+
+      state.answers[questionId] = { selectedKey: choiceKey, isCorrect };
+      saveState();
+      renderAll();
+    }
+
+    function shuffleCurrentSet() {
+      const ids = [...(state.orderByType[state.activeTypeId] || [])];
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      state.orderByType[state.activeTypeId] = ids;
+      state.currentIndexByType[state.activeTypeId] = 0;
+      state.viewFilter = 'all';
+      saveState();
+      showToast('Đã xáo trộn thứ tự câu hỏi!', 'success');
+      renderAll();
+    }
+
+    function resetCurrentSet() {
+      const ids = state.orderByType[state.activeTypeId] || [];
+      let removedPoints = 0;
+      for (const id of ids) {
+        if (state.answers[id]) {
+          if (state.answers[id].isCorrect) removedPoints += 10;
+          delete state.answers[id];
+        }
+      }
+      state.score = Math.max(0, state.score - removedPoints);
+      state.streak = 0;
+      state.currentIndexByType[state.activeTypeId] = 0;
+      state.viewFilter = 'all';
+      saveState();
+      showToast('Đã làm mới toàn bộ câu hỏi của mục này!', 'info');
+      renderAll();
+    }
+
+    function togglePracticeTimer() {
+      state.timerRunning = !state.timerRunning;
+      saveState();
+      renderHeaderStats();
+      showToast(state.timerRunning ? 'Đã tiếp tục tính giờ luyện tập.' : 'Đã tạm dừng đồng hồ luyện tập.', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * HÀNH ĐỘNG CHẾ ĐỘ ĐỀ THI THỬ 50 CÂU (10 PHÚT)
+     * =========================================================================
+     */
+    function getMockQuestions() {
+      return state.mockExam.questionIds.map((id) => questionMap[id]).filter(Boolean);
+    }
+
+    function startNewMockExam() {
+      state.mockExam = createFreshMockExamState();
+      saveState();
+      showToast('Đã tạo đề thi thử 50 câu mới — Chúc bạn làm bài tốt trong 10 phút!', 'success');
+      renderAll();
+    }
+
+    function toggleMockExamPause() {
+      const m = state.mockExam;
+      if (m.status === 'submitted') return;
+      if (m.status === 'in_progress') {
+        m.status = 'paused';
+        showToast('Đã tạm dừng đồng hồ đề thi thử.', 'info');
+      } else {
+        m.status = 'in_progress';
+        showToast('Đã tiếp tục làm bài thi thử!', 'success');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function selectMockAnswer(questionId, choiceKey) {
+      const m = state.mockExam;
+      if (m.status === 'submitted') return;
+      if (m.status === 'paused') {
+        m.status = 'in_progress';
+      }
+      m.answers[questionId] = choiceKey;
+      saveState();
+      renderAll();
+    }
+
+    function toggleFlagMockQuestion(questionId) {
+      const m = state.mockExam;
+      if (m.status === 'submitted') return;
+      m.flagged[questionId] = !m.flagged[questionId];
+      saveState();
+      renderAll();
+    }
+
+    function setMockCurrentIndex(idx) {
+      const m = state.mockExam;
+      const maxIdx = Math.max(0, m.questionIds.length - 1);
+      m.currentIndex = Math.min(Math.max(0, idx), maxIdx);
+      saveState();
+      renderAll();
+    }
+
+    function submitMockExam(reason = 'manual') {
+      const m = state.mockExam;
+      if (m.status === 'submitted') return;
+      m.status = 'submitted';
+      m.submittedReason = reason;
+      m.timeTakenSeconds = Math.max(0, MOCK_EXAM_DURATION_SECONDS - m.remainingSeconds);
+      m.reviewFilter = 'all';
+      saveState();
+      if (reason === 'timeout') {
+        showToast('Hết giờ 10:00! Hệ thống đã tự động nộp bài thi thử.', 'warn');
+      } else {
+        showToast('Đã nộp bài thi thử 50 câu! Xem ngay kết quả chi tiết nhé.', 'success');
+      }
+      renderAll();
+    }
+
+    function setMockReviewFilter(filter) {
+      state.mockExam.reviewFilter = filter;
+      saveState();
+      renderQuestionCard();
+    }
+
+    function jumpToInputNumber() {
+      const input = document.getElementById('jump-input');
+      const total = isMockExamMode() ? getMockQuestions().length : getActivePracticeList().length;
+      const num = parseInt(input.value, 10);
+      if (Number.isNaN(num) || num < 1 || num > total) {
+        showToast(`Vui lòng nhập số câu từ 1 đến ${total}.`, 'warn');
+        return;
+      }
+      if (isMockExamMode()) {
+        setMockCurrentIndex(num - 1);
+      } else {
+        setPracticeCurrentIndex(num - 1);
+      }
+      input.value = '';
+    }
+
+    function goNext() {
+      if (isMockExamMode()) {
+        const list = getMockQuestions();
+        if (state.mockExam.currentIndex < list.length - 1) {
+          setMockCurrentIndex(state.mockExam.currentIndex + 1);
+        } else {
+          showToast('Bạn đang ở câu 50/50. Nhấn "Nộp bài" khi sẵn sàng!', 'info');
+        }
+      } else {
+        const list = getActivePracticeList();
+        const idx = getPracticeCurrentIndex();
+        if (idx < list.length - 1) {
+          setPracticeCurrentIndex(idx + 1);
+        } else {
+          showToast('Bạn đã tới câu cuối cùng trong danh sách hiện tại!', 'info');
+        }
+      }
+    }
+
+    function goPrev() {
+      if (isMockExamMode()) {
+        if (state.mockExam.currentIndex > 0) {
+          setMockCurrentIndex(state.mockExam.currentIndex - 1);
+        }
+      } else {
+        const idx = getPracticeCurrentIndex();
+        if (idx > 0) {
+          setPracticeCurrentIndex(idx - 1);
+        }
+      }
+    }
+
+    /**
+     * Tính điểm & thống kê chi tiết cho bài thi thử 50 câu
+     */
+    function computeMockExamSummary() {
+      const m = state.mockExam;
+      const questions = getMockQuestions();
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      const breakdown = {
+        type1: { label: 'Dạng 1: Chọn đáp án đúng', correct: 0, total: 0 },
+        type2: { label: 'Dạng 2: Sắp xếp câu', correct: 0, total: 0 },
+        type3: { label: 'Dạng 3: Điền/Đảo chữ cái', correct: 0, total: 0 },
+        type4: { label: 'Dạng 4: Ngữ âm', correct: 0, total: 0 },
+        type5: { label: 'Dạng 5: Tìm từ khác loại', correct: 0, total: 0 },
+      };
+
+      const details = questions.map((q, idx) => {
+        const chosen = m.answers[q.id] || null;
+        if (chosen) answeredCount += 1;
+        const isCorrect = chosen === q.correctAnswer;
+        if (isCorrect) correctCount += 1;
+
+        if (breakdown[q.typeId]) {
+          breakdown[q.typeId].total += 1;
+          if (isCorrect) breakdown[q.typeId].correct += 1;
+        }
+
+        const chosenOpt = q.options.find((o) => o.key === chosen);
+        const correctOpt = q.options.find((o) => o.key === q.correctAnswer);
+
+        return {
+          index: idx + 1,
+          question: q,
+          chosenKey: chosen,
+          chosenText: chosenOpt ? `${chosenOpt.key}. ${chosenOpt.text}` : 'Chưa trả lời',
+          correctKey: q.correctAnswer,
+          correctText: correctOpt ? `${correctOpt.key}. ${correctOpt.text}` : q.correctAnswer,
+          isCorrect,
+          isUnanswered: !chosen,
+        };
+      });
+
+      const percentage = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
+      const scoreOutOf10 = ((correctCount / questions.length) * 10).toFixed(1);
+
+      return {
+        total: questions.length,
+        correctCount,
+        wrongCount: answeredCount - correctCount,
+        unansweredCount: questions.length - answeredCount,
+        answeredCount,
+        percentage,
+        scoreOutOf10,
+        breakdown,
+        details,
+      };
+    }
+
+    /**
+     * =========================================================================
+     * RENDER GIAO DIỆN
+     * =========================================================================
+     */
+    function renderTabs() {
+      const container = document.getElementById('tabs-container');
+      container.innerHTML = QUIZ_TYPES.map((t) => {
+        const isActive = state.activeTypeId === t.id;
+        let badgeText = '';
+        if (t.id === 'mock50') {
+          const m = state.mockExam;
+          const ansCount = Object.keys(m.answers || {}).length;
+          badgeText = m.status === 'submitted' ? 'Đã nộp' : `${ansCount}/50`;
+        } else {
+          const typeQuestions = ALL_QUESTIONS_BY_TYPE[t.id];
+          const doneCount = typeQuestions.filter((q) => Boolean(state.answers[q.id])).length;
+          badgeText = `${doneCount}/${typeQuestions.length}`;
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectTab('${t.id}')"
+            class="text-left p-2.5 sm:p-3 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between ${
+              isActive
+                ? t.tabActive
+                : 'bg-white text-slate-700 border-slate-200 hover:border-sky-300 hover:bg-sky-50/40'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="font-playful text-xs sm:text-sm font-bold truncate">${t.shortTitle}</span>
+              <span class="text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full ${
+                isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+              }">${badgeText}</span>
+            </div>
+            <div class="text-[11px] leading-tight line-clamp-2 ${isActive ? 'text-white/95' : 'text-slate-500'}">
+              ${escapeHtml(t.title)}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHeaderStats() {
+      const timerBox = document.getElementById('timer-stat-box');
+      const timerLabel = document.getElementById('stat-timer-label');
+      const timerValue = document.getElementById('stat-timer');
+
+      document.getElementById('stat-score').textContent = state.score;
+      document.getElementById('stat-streak').textContent = `🔥 ${state.streak}`;
+
+      if (isMockExamMode()) {
+        const m = state.mockExam;
+        const ansCount = Object.keys(m.answers || {}).length;
+        const pct = Math.round((ansCount / MOCK_EXAM_QUESTION_COUNT) * 100);
+
+        document.getElementById('stat-answered').textContent = `${ansCount}/50`;
+        timerLabel.textContent = m.status === 'submitted' ? 'Thời gian làm' : 'Đếm ngược 10p';
+        timerValue.textContent =
+          m.status === 'submitted' ? formatTime(m.timeTakenSeconds) : formatTime(m.remainingSeconds);
+
+        const isUrgent = m.status !== 'submitted' && m.remainingSeconds <= 60;
+        timerBox.className = isUrgent
+          ? 'bg-rose-100 border-2 border-rose-400 rounded-2xl px-3 py-2 text-center animate-pulse transition'
+          : 'bg-orange-50 border border-orange-200 rounded-2xl px-3 py-2 text-center transition';
+        timerLabel.className = isUrgent
+          ? 'text-[11px] font-extrabold uppercase tracking-wide text-rose-700'
+          : 'text-[11px] font-semibold uppercase tracking-wide text-orange-700';
+        timerValue.className = isUrgent
+          ? 'font-playful text-lg sm:text-xl font-bold text-rose-700'
+          : 'font-playful text-lg sm:text-xl font-bold text-orange-900';
+
+        const statusText =
+          m.status === 'submitted'
+            ? 'Đã hoàn thành & chấm điểm'
+            : m.status === 'paused'
+            ? 'Đang tạm dừng'
+            : isUrgent
+            ? '⚠️ Sắp hết giờ (dưới 1 phút)!'
+            : 'Đang làm bài thi thử';
+
+        document.getElementById('progress-label').textContent =
+          `Đề thi thử 50 câu (10 phút): Đã trả lời ${ansCount} / 50 câu (${statusText})`;
+        document.getElementById('accuracy-label').textContent =
+          `Mỗi dạng 10 câu • Tự động nộp khi 00:00`;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+      } else {
+        const currentTypeObj = QUIZ_TYPES.find((t) => t.id === state.activeTypeId) || QUIZ_TYPES[0];
+        const allInTab = (state.orderByType[state.activeTypeId] || [])
+          .map((id) => questionMap[id])
+          .filter(Boolean);
+        const answeredInTab = allInTab.filter((q) => Boolean(state.answers[q.id]));
+        const correctInTab = answeredInTab.filter((q) => state.answers[q.id].isCorrect);
+        const pct = allInTab.length > 0 ? Math.round((answeredInTab.length / allInTab.length) * 100) : 0;
+        const acc = answeredInTab.length > 0 ? Math.round((correctInTab.length / answeredInTab.length) * 100) : 0;
+
+        document.getElementById('stat-answered').textContent = `${answeredInTab.length}/${allInTab.length}`;
+        timerLabel.textContent = 'Đồng hồ';
+        timerValue.textContent = formatTime(state.elapsedSeconds);
+        timerBox.className = 'bg-purple-50 border border-purple-200 rounded-2xl px-3 py-2 text-center transition';
+        timerLabel.className = 'text-[11px] font-semibold uppercase tracking-wide text-purple-700';
+        timerValue.className = 'font-playful text-lg sm:text-xl font-bold text-purple-900';
+
+        document.getElementById('progress-label').textContent =
+          `Tiến độ ${currentTypeObj.shortTitle}: ${answeredInTab.length} / ${allInTab.length} câu (Đúng ${correctInTab.length})`;
+        document.getElementById('accuracy-label').textContent =
+          `Độ chính xác: ${acc}% • Kỷ lục chuỗi: ${state.bestStreak}`;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+      }
+    }
+
+    function renderToolbar() {
+      const toolbar = document.getElementById('toolbar-container');
+      if (isMockExamMode()) {
+        const m = state.mockExam;
+        const isSubmitted = m.status === 'submitted';
+        const isPaused = m.status === 'paused';
+        const isUrgent = !isSubmitted && m.remainingSeconds <= 60;
+
+        toolbar.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold ${
+              isUrgent
+                ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                : 'bg-orange-100 text-orange-900 border border-orange-200'
+            }">
+              ⏳ Thời gian: ${isSubmitted ? formatTime(m.timeTakenSeconds) : formatTime(m.remainingSeconds)} / 10:00
+            </span>
+            ${
+              !isSubmitted
+                ? `<button type="button" onclick="toggleMockExamPause()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">
+                    ${isPaused ? '▶️ Tiếp tục làm bài' : '⏸️ Tạm dừng giờ'}
+                  </button>`
+                : `<span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800">
+                    ${m.submittedReason === 'timeout' ? '⏰ Hết giờ — Đã tự động nộp' : '✅ Đã nộp bài'}
+                  </span>`
+            }
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            ${
+              !isSubmitted
+                ? `<button type="button" onclick="submitMockExam('manual')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+                    📩 Nộp bài ngay
+                  </button>`
+                : ''
+            }
+            <button type="button" onclick="startNewMockExam()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition cursor-pointer">
+              🎲 Tạo đề thi thử mới (50 câu)
+            </button>
+          </div>
+        `;
+      } else {
+        const orderedIds = state.orderByType[state.activeTypeId] || [];
+        const wrongCount = orderedIds
+          .map((id) => questionMap[id])
+          .filter((q) => q && state.answers[q.id] && !state.answers[q.id].isCorrect).length;
+
+        toolbar.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setViewFilter('all')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              state.viewFilter === 'all'
+                ? 'bg-sky-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'
+            }">
+              Tất cả câu hỏi
+            </button>
+            <button type="button" onclick="setViewFilter('wrong')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              state.viewFilter === 'wrong'
+                ? 'bg-rose-600 text-white shadow-sm'
+                : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
+            }">
+              Xem lại câu sai (<span>${wrongCount}</span>)
+            </button>
+            <button type="button" onclick="togglePracticeTimer()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">
+              ⏱️ <span>${state.timerRunning ? 'Tạm dừng giờ' : 'Tiếp tục giờ'}</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="shuffleCurrentSet()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+              🔀 Xáo trộn câu hỏi
+            </button>
+            <button type="button" onclick="resetCurrentSet()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer">
+              🔄 Làm lại dạng này
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function renderMockExamResultView(container) {
+      const m = state.mockExam;
+      const summary = computeMockExamSummary();
+
+      const filteredDetails = summary.details.filter((item) => {
+        if (m.reviewFilter === 'wrong') return !item.isCorrect && !item.isUnanswered;
+        if (m.reviewFilter === 'unanswered') return item.isUnanswered;
+        return true;
+      });
+
+      const breakdownHtml = Object.values(summary.breakdown)
+        .map((b) => {
+          const pct = b.total > 0 ? Math.round((b.correct / b.total) * 100) : 0;
+          return `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-bold text-slate-700 mb-1">${escapeHtml(b.label)}</div>
+              <div class="flex items-baseline justify-between">
+                <span class="font-playful text-base font-bold text-sky-700">${b.correct}/${b.total}</span>
+                <span class="text-xs font-semibold text-slate-500">${pct}%</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const reviewListHtml = filteredDetails
+        .map((d) => {
+          const statusBadge = d.isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Đúng</span>'
+            : d.isUnanswered
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">○ Chưa làm</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Sai</span>';
+
+          return `
+            <div class="p-4 rounded-2xl border-2 ${
+              d.isCorrect
+                ? 'bg-emerald-50/50 border-emerald-200'
+                : d.isUnanswered
+                ? 'bg-slate-50 border-slate-200'
+                : 'bg-rose-50/50 border-rose-200'
+            }">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-extrabold text-slate-500">Câu ${d.index} / 50</span>
+                ${statusBadge}
+              </div>
+              <div class="font-bold text-sm sm:text-base text-slate-900 mb-2">${escapeHtml(d.question.prompt)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-2">
+                <div class="px-3 py-1.5 rounded-xl bg-white border ${
+                  d.isCorrect ? 'border-emerald-300 text-emerald-900' : 'border-rose-300 text-rose-900'
+                }">
+                  <strong>Bạn chọn:</strong> ${escapeHtml(d.chosenText)}
+                </div>
+                <div class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-emerald-900">
+                  <strong>Đáp án đúng:</strong> ${escapeHtml(d.correctText)}
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 bg-white/80 p-2.5 rounded-xl border border-slate-200/70">
+                <strong>Giải thích:</strong> ${escapeHtml(d.question.explanation)}
+              </p>
+            </div>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+              KẾT QUẢ ĐỀ THI THỬ 50 CÂU (10 PHÚT)
+            </span>
+            <h2 class="font-playful text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">
+              Đạt ${summary.correctCount} / ${summary.total} câu đúng (${summary.percentage}%)
+            </h2>
+          </div>
+          <button type="button" onclick="startNewMockExam()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-600 hover:from-orange-600 hover:to-rose-700 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
+            🎲 Làm đề thi thử mới
+          </button>
+        </div>
+
+        <!-- 4 ô tổng kết nhanh -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-bold text-emerald-700">Số câu đúng</div>
+            <div class="font-playful text-2xl font-bold text-emerald-900">${summary.correctCount}/50</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+            <div class="text-xs font-bold text-sky-700">Thang điểm 10</div>
+            <div class="font-playful text-2xl font-bold text-sky-900">${summary.scoreOutOf10}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+            <div class="text-xs font-bold text-rose-700">Sai / Chưa làm</div>
+            <div class="font-playful text-2xl font-bold text-rose-900">${summary.wrongCount + summary.unansweredCount}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200 text-center">
+            <div class="text-xs font-bold text-purple-700">Thời gian làm</div>
+            <div class="font-playful text-2xl font-bold text-purple-900">${formatTime(m.timeTakenSeconds)}</div>
+          </div>
+        </div>
+
+        <!-- Phân tích theo 5 dạng bài -->
+        <div class="mb-5">
+          <h3 class="font-playful text-base font-bold text-slate-800 mb-2.5">Phân tích theo 5 dạng bài</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${breakdownHtml}
+          </div>
+        </div>
+
+        <!-- Bộ lọc danh sách chữa bài 50 câu -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pt-3 border-t border-slate-100">
+          <h3 class="font-playful text-base sm:text-lg font-bold text-slate-800">
+            Chữa bài chi tiết (${filteredDetails.length} câu)
+          </h3>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setMockReviewFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+              m.reviewFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }">
+              Tất cả (${summary.total})
+            </button>
+            <button type="button" onclick="setMockReviewFilter('wrong')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+              m.reviewFilter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+            }">
+              Câu sai (${summary.wrongCount})
+            </button>
+            <button type="button" onclick="setMockReviewFilter('unanswered')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+              m.reviewFilter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+            }">
+              Chưa làm (${summary.unansweredCount})
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3 max-h-[540px] overflow-y-auto custom-scroll pr-1">
+          ${
+            reviewListHtml ||
+            '<div class="text-center py-8 text-sm font-semibold text-slate-500">Không có câu hỏi nào thuộc bộ lọc này.</div>'
+          }
+        </div>
+      `;
+    }
+
+    function renderQuestionCard() {
+      const container = document.getElementById('quiz-card-container');
+
+      if (isMockExamMode()) {
+        const m = state.mockExam;
+        if (m.status === 'submitted') {
+          renderMockExamResultView(container);
+          return;
+        }
+
+        const questions = getMockQuestions();
+        const idx = Math.min(Math.max(0, m.currentIndex), questions.length - 1);
+        const q = questions[idx];
+        const chosenKey = m.answers[q.id] || null;
+        const isFlagged = Boolean(m.flagged[q.id]);
+        const qTypeMeta = QUIZ_TYPES.find((t) => t.id === q.typeId) || QUIZ_TYPES[0];
+
+        if (m.status === 'paused') {
+          container.innerHTML = `
+            <div class="text-center py-12 px-4">
+              <div class="text-5xl mb-3">⏸️</div>
+              <h2 class="font-playful text-2xl font-bold text-slate-800 mb-2">Bài thi thử đang tạm dừng</h2>
+              <p class="text-sm text-slate-500 mb-5">
+                Thời gian còn lại: <strong>${formatTime(m.remainingSeconds)}</strong> • Đã làm <strong>${Object.keys(m.answers).length}/50</strong> câu.
+              </p>
+              <button type="button" onclick="toggleMockExamPause()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-600 text-white font-bold text-sm shadow-md cursor-pointer">
+                ▶️ Tiếp tục làm bài ngay
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const optionsHtml = q.options
+          .map((opt) => {
+            const selected = chosenKey === opt.key;
+            const cardClass = selected
+              ? 'bg-orange-50 border-orange-500 text-orange-950 ring-2 ring-orange-200'
+              : 'bg-slate-50 hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800';
+            const badgeClass = selected
+              ? 'bg-orange-600 text-white border-orange-600'
+              : 'bg-white text-slate-700 border-slate-300';
+
+            return `
+              <button
+                type="button"
+                onclick="selectMockAnswer('${q.id}', '${opt.key}')"
+                class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ${cardClass}"
+              >
+                <span class="w-9 h-9 rounded-xl border-2 font-playful font-bold text-sm sm:text-base flex items-center justify-center shrink-0 ${badgeClass}">
+                  ${opt.key}
+                </span>
+                <span class="font-semibold text-sm sm:text-base leading-snug">${escapeHtml(opt.text)}</span>
+                ${selected ? '<span class="ml-auto text-xs font-extrabold px-2 py-0.5 rounded-full bg-orange-200 text-orange-900">Đã chọn</span>' : ''}
+              </button>
+            `;
+          })
+          .join('');
+
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-900 border border-orange-200">
+                Thi thử 50 câu (10p)
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold border ${qTypeMeta.badgeClass}">
+                ${qTypeMeta.shortTitle}
+              </span>
+              <button
+                type="button"
+                onclick="toggleFlagMockQuestion('${q.id}')"
+                class="px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+                  isFlagged
+                    ? 'bg-amber-400 text-slate-950 border-amber-500'
+                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50'
+                }"
+              >
+                ${isFlagged ? '🚩 Đã đánh dấu xem lại' : '🏳️ Đánh dấu'}
+              </button>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-500">
+              Câu ${idx + 1} / ${questions.length}
+            </span>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-5">
+            ${escapeHtml(q.prompt)}
+          </h2>
+
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+
+          <div class="mt-5 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs sm:text-sm text-amber-950">
+            <strong>Lưu ý chế độ thi thử:</strong> Đáp án và giải thích chi tiết sẽ hiển thị đầy đủ sau khi bạn nộp bài hoặc khi hết thời gian 10 phút.
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="goPrev()"
+              ${idx === 0 ? 'disabled' : ''}
+              class="px-4 py-2.5 rounded-2xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+            >
+              ← Câu trước
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="submitMockExam('manual')"
+                class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Nộp bài
+              </button>
+              <button
+                type="button"
+                onclick="goNext()"
+                ${idx >= questions.length - 1 ? 'disabled' : ''}
+                class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-600 hover:from-orange-600 hover:to-rose-700 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
+              >
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Chế độ luyện tập 5 dạng / Tất cả 500 câu
+      const list = getActivePracticeList();
+      const currentTypeObj = QUIZ_TYPES.find((t) => t.id === state.activeTypeId) || QUIZ_TYPES[0];
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="text-5xl mb-3">🎉</div>
+            <h3 class="font-playful text-xl font-bold text-slate-800 mb-1">Không có câu sai nào!</h3>
+            <p class="text-sm text-slate-500 mb-4">Bạn đang làm rất tốt ở mục ${currentTypeObj.shortTitle}.</p>
+            <button type="button" onclick="setViewFilter('all')" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition cursor-pointer">
+              Quay lại tất cả câu hỏi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const idx = getPracticeCurrentIndex();
+      const q = list[idx];
+      const record = state.answers[q.id] || null;
+      const qTypeMeta = QUIZ_TYPES.find((t) => t.id === q.typeId) || currentTypeObj;
+
+      const optionsHtml = q.options
+        .map((opt) => {
+          let cardClass = 'bg-slate-50 hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800';
+          let badgeClass = 'bg-white text-slate-700 border-slate-300';
+          let statusIcon = '';
+
+          if (record) {
+            if (opt.key === q.correctAnswer) {
+              cardClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+              badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<span class="ml-auto text-emerald-600 font-extrabold text-base">✓</span>';
+            } else if (opt.key === record.selectedKey && !record.isCorrect) {
+              cardClass = 'bg-rose-50 border-rose-500 text-rose-950 ring-2 ring-rose-200';
+              badgeClass = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<span class="ml-auto text-rose-600 font-extrabold text-base">✕</span>';
+            } else {
+              cardClass = 'bg-white border-slate-200 text-slate-500 opacity-80';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectPracticeAnswer('${q.id}', '${opt.key}')"
+              class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ${cardClass}"
+            >
+              <span class="w-9 h-9 rounded-xl border-2 font-playful font-bold text-sm sm:text-base flex items-center justify-center shrink-0 ${badgeClass}">
+                ${opt.key}
+              </span>
+              <span class="font-semibold text-sm sm:text-base leading-snug">${escapeHtml(opt.text)}</span>
+              ${statusIcon}
+            </button>
+          `;
+        })
+        .join('');
+
+      let feedbackHtml = '';
+      if (record) {
+        if (record.isCorrect) {
+          feedbackHtml = `
+            <div class="mt-5 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 animate-pop">
+              <div class="flex items-center gap-2 font-playful text-base sm:text-lg font-bold text-emerald-800">
+                <span>🌟 Chính xác! Làm tốt lắm!</span>
+              </div>
+              <p class="text-xs sm:text-sm text-emerald-900 mt-1 leading-relaxed">
+                <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}
+              </p>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="mt-5 p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 animate-pop">
+              <div class="flex items-center gap-2 font-playful text-base sm:text-lg font-bold text-rose-800">
+                <span>💡 Chưa đúng rồi — Đáp án đúng là ${q.correctAnswer}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-rose-900 mt-1 leading-relaxed">
+                <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold border ${qTypeMeta.badgeClass}">
+              ${qTypeMeta.shortTitle} • Câu #${q.numberInType}
+            </span>
+            ${
+              state.viewFilter === 'wrong'
+                ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Chế độ xem lại câu sai</span>'
+                : ''
+            }
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-slate-500">
+            Câu ${idx + 1} / ${list.length}
+          </span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-5">
+          ${escapeHtml(q.prompt)}
+        </h2>
+
+        <div class="space-y-3">
+          ${optionsHtml}
+        </div>
+
+        ${feedbackHtml}
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="goPrev()"
+            ${idx === 0 ? 'disabled' : ''}
+            class="px-4 py-2.5 rounded-2xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+          >
+            ← Câu trước
+          </button>
+
+          <button
+            type="button"
+            onclick="goNext()"
+            ${idx >= list.length - 1 ? 'disabled' : ''}
+            class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-sky-200 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+          >
+            Câu tiếp theo →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      const jumpInput = document.getElementById('jump-input');
+      const legend = document.getElementById('grid-legend');
+
+      if (isMockExamMode()) {
+        const m = state.mockExam;
+        const questions = getMockQuestions();
+        const currentIdx = m.currentIndex;
+        jumpInput.max = String(questions.length);
+        document.getElementById('jump-range-info').textContent = '50 câu (1–50)';
+
+        legend.innerHTML = `
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-orange-600 inline-block"></span> Đang chọn
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-500 inline-block"></span> Đã làm
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-amber-100 border border-amber-500 inline-block"></span> Đánh dấu
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Chưa làm
+          </span>
+        `;
+
+        grid.innerHTML = questions
+          .map((q, i) => {
+            const chosen = m.answers[q.id];
+            const flagged = Boolean(m.flagged[q.id]);
+            let cls = 'bg-white text-slate-700 border-slate-200 hover:border-orange-400';
+
+            if (m.status === 'submitted') {
+              const ok = chosen === q.correctAnswer;
+              cls = ok
+                ? 'bg-emerald-100 text-emerald-900 border-emerald-500 font-bold'
+                : 'bg-rose-100 text-rose-900 border-rose-500 font-bold';
+            } else {
+              if (chosen) {
+                cls = 'bg-emerald-100 text-emerald-900 border-emerald-400 font-bold';
+              }
+              if (flagged) {
+                cls = 'bg-amber-100 text-amber-950 border-amber-500 font-bold';
+              }
+              if (i === currentIdx) {
+                cls = 'bg-orange-600 text-white border-orange-600 font-extrabold ring-2 ring-orange-300';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                onclick="setMockCurrentIndex(${i})"
+                title="Câu ${i + 1}${flagged ? ' (Đã đánh dấu)' : ''}"
+                class="h-8 rounded-lg border text-[11px] flex items-center justify-center transition cursor-pointer ${cls}"
+              >
+                ${i + 1}
+              </button>
+            `;
+          })
+          .join('');
+        return;
+      }
+
+      // Lưới cho chế độ luyện tập
+      const list = getActivePracticeList();
+      const currentIdx = getPracticeCurrentIndex();
+      jumpInput.max = String(Math.max(1, list.length));
+      document.getElementById('jump-range-info').textContent = `${list.length} câu`;
+
+      legend.innerHTML = `
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded bg-sky-600 inline-block"></span> Đang chọn
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-400 inline-block"></span> Làm đúng
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded bg-rose-100 border border-rose-400 inline-block"></span> Làm sai
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Chưa làm
+        </span>
+      `;
+
+      grid.innerHTML = list
+        .map((q, i) => {
+          const rec = state.answers[q.id];
+          let cls = 'bg-white text-slate-700 border-slate-200 hover:border-sky-400';
+          if (rec) {
+            cls = rec.isCorrect
+              ? 'bg-emerald-100 text-emerald-900 border-emerald-400 font-bold'
+              : 'bg-rose-100 text-rose-900 border-rose-400 font-bold';
+          }
+          if (i === currentIdx) {
+            cls = 'bg-sky-600 text-white border-sky-600 font-extrabold ring-2 ring-sky-300';
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="setPracticeCurrentIndex(${i})"
+              title="Câu ${i + 1}"
+              class="h-8 rounded-lg border text-[11px] flex items-center justify-center transition cursor-pointer ${cls}"
+            >
+              ${i + 1}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderHeaderStats();
+      renderToolbar();
+      renderQuestionCard();
+      renderQuestionGrid();
+    }
+
+    // Đồng hồ mỗi giây: đếm ngược 10 phút cho Đề thi thử khi đang làm bài, và đếm giờ luyện tập
+    setInterval(() => {
+      let dirty = false;
+
+      if (state.timerRunning && !isMockExamMode()) {
+        state.elapsedSeconds += 1;
+        dirty = true;
+      }
+
+      if (state.mockExam && state.mockExam.status === 'in_progress') {
+        if (state.mockExam.remainingSeconds > 0) {
+          state.mockExam.remainingSeconds -= 1;
+          dirty = true;
+          if (state.mockExam.remainingSeconds === 0) {
+            submitMockExam('timeout');
+            return;
+          }
+        }
+      }
+
+      if (dirty) {
+        saveState();
+        renderHeaderStats();
+        if (isMockExamMode()) {
+          renderToolbar();
+        }
+      }
+    }, 1000);
+
+    // Hỗ trợ phím tắt A/B/C, mũi tên trái/phải, Enter
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+      if (activeTag === 'input' || activeTag === 'textarea') return;
+
+      const key = e.key.toUpperCase();
+
+      if (isMockExamMode()) {
+        const m = state.mockExam;
+        if (m.status === 'in_progress') {
+          const questions = getMockQuestions();
+          const q = questions[m.currentIndex];
+          const mappedKey = key === '1' ? 'A' : key === '2' ? 'B' : key === '3' ? 'C' : key === '4' ? 'D' : key;
+          if (q && (mappedKey === 'A' || mappedKey === 'B' || mappedKey === 'C' || mappedKey === 'D')) {
+            selectMockAnswer(q.id, mappedKey);
+            return;
+          }
+        }
+        if (e.key === 'ArrowRight' || key === 'N') {
+          if (m.status !== 'submitted') {
+            e.preventDefault();
+            goNext();
+          }
+        } else if (e.key === 'ArrowLeft' || key === 'P') {
+          if (m.status !== 'submitted') {
+            e.preventDefault();
+            goPrev();
+          }
+        }
+        return;
+      }
+
+      const list = getActivePracticeList();
+      if (list.length === 0) return;
+      const q = list[getPracticeCurrentIndex()];
+      const mappedKey = key === '1' ? 'A' : key === '2' ? 'B' : key === '3' ? 'C' : key === '4' ? 'D' : key;
+
+      if (mappedKey === 'A' || mappedKey === 'B' || mappedKey === 'C' || mappedKey === 'D') {
+        selectPracticeAnswer(q.id, mappedKey);
+      } else if (e.key === 'ArrowRight' || key === 'N') {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === 'ArrowLeft' || key === 'P') {
+        e.preventDefault();
+        goPrev();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
