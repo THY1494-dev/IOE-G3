@@ -64,6 +64,29 @@
   </style>
 </head>
 <body class="min-h-screen text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+  <div id="gate-lock" style="position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+    <div style="background:#1e293b;padding:24px;border-radius:12px;max-width:360px;width:100%;text-align:center;">
+      <h3 style="margin:0 0 10px;">Nhập mã truy cập</h3>
+      <p style="margin:0 0 14px;font-size:14px;color:#cbd5e1;">Vui lòng nhập mã lớp để mở bài trắc nghiệm.</p>
+      <input id="gate-code" type="password" placeholder="Nhập mã..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #475569;margin-bottom:12px;color:#0f172a;">
+      <button onclick="unlockGate()" style="width:100%;padding:10px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer;">Mở trang</button>
+      <p id="gate-err" style="color:#fca5a5;font-size:13px;margin:10px 0 0;"></p>
+    </div>
+  </div>
+  <script>
+    if (sessionStorage.getItem('ioe_unlocked') === '1') {
+      document.getElementById('gate-lock').style.display = 'none';
+    }
+    function unlockGate() {
+      var val = document.getElementById('gate-code').value.trim();
+      if (val === 'IOE3') {
+        sessionStorage.setItem('ioe_unlocked', '1');
+        document.getElementById('gate-lock').style.display = 'none';
+      } else {
+        document.getElementById('gate-err').textContent = 'Mã truy cập chưa đúng.';
+      }
+    }
+  </script>
   <!-- Vùng thông báo nổi thay thế alert/confirm -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
